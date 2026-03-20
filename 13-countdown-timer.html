@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown Timer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:radial-gradient(ellipse at center,#1a0533 0%,#0a0015 70%);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;color:#fff;padding:20px}
+  h1{font-family:'Bebas Neue',cursive;font-size:3rem;letter-spacing:6px;margin-bottom:8px;background:linear-gradient(135deg,#c084fc,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .sub{color:rgba(255,255,255,.4);font-size:.8rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:50px}
+  .blocks{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-bottom:50px}
+  .block{text-align:center;position:relative}
+  .num{font-family:'Bebas Neue',cursive;font-size:clamp(3.5rem,12vw,6rem);letter-spacing:2px;line-height:1;background:linear-gradient(135deg,#e879f9,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;min-width:clamp(80px,20vw,120px);display:block}
+  .num-bg{position:absolute;inset:0;background:rgba(255,255,255,.04);border-radius:16px;border:1px solid rgba(255,255,255,.08);z-index:-1}
+  .lbl{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:6px}
+  .sep{font-family:'Bebas Neue',cursive;font-size:4rem;color:rgba(255,255,255,.2);align-self:flex-start;padding-top:8px;animation:pulse 1s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .event-input{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px 24px;color:#fff;font-family:'Montserrat',sans-serif;font-size:.9rem;outline:none;text-align:center;margin-bottom:12px;width:280px}
+  .date-input{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px 24px;color:#fff;font-family:'Montserrat',sans-serif;font-size:.9rem;outline:none;text-align:center;width:280px}
+  input[type=datetime-local]::-webkit-calendar-picker-indicator{filter:invert(1)}
+  .target{color:rgba(255,255,255,.4);font-size:.8rem;margin-top:16px;letter-spacing:1px}
+  .done-msg{font-family:'Bebas Neue',cursive;font-size:3rem;letter-spacing:4px;color:#f472b6;display:none}
+</style>
+</head>
+<body>
+<h1>Countdown</h1>
+<p class="sub">Time remaining until your event</p>
+<div class="blocks" id="blocks">
+  <div class="block"><div class="num-bg"></div><span class="num" id="d">00</span><div class="lbl">Days</div></div>
+  <div class="sep" id="sep1">:</div>
+  <div class="block"><div class="num-bg"></div><span class="num" id="h">00</span><div class="lbl">Hours</div></div>
+  <div class="sep" id="sep2">:</div>
+  <div class="block"><div class="num-bg"></div><span class="num" id="m">00</span><div class="lbl">Minutes</div></div>
+  <div class="sep">:</div>
+  <div class="block"><div class="num-bg"></div><span class="num" id="s">00</span><div class="lbl">Seconds</div></div>
+</div>
+<div class="done-msg" id="done">🎉 It's Time! 🎉</div>
+<input class="event-input" type="text" id="eventName" placeholder="Event name..." value="New Year 2027">
+<input class="date-input" type="datetime-local" id="target">
+<p class="target" id="targetLabel"></p>
+<script>
+const d=new Date();d.setFullYear(2027,0,1,0,0,0);
+const iso=d.toISOString().slice(0,16);
+document.getElementById('target').value=iso;
+function pad(n){return String(n).padStart(2,'0')}
+function update(){
+  const t=new Date(document.getElementById('target').value)-Date.now();
+  const name=document.getElementById('eventName').value||'Event';
+  document.getElementById('targetLabel').textContent='Until: '+name;
+  if(t<=0){document.getElementById('done').style.display='block';['d','h','m','s'].forEach(id=>document.getElementById(id).textContent='00');return}
+  document.getElementById('done').style.display='none';
+  document.getElementById('d').textContent=pad(Math.floor(t/864e5));
+  document.getElementById('h').textContent=pad(Math.floor((t%864e5)/36e5));
+  document.getElementById('m').textContent=pad(Math.floor((t%36e5)/6e4));
+  document.getElementById('s').textContent=pad(Math.floor((t%6e4)/1e3));
+}
+update();setInterval(update,1000);
+</script>
+</body>
+</html>
